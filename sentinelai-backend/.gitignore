@@ -1,0 +1,58 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+### VS Code ###
+.vscode/
+
+### OS, Logs & Temporary ###
+.DS_Store
+Thumbs.db
+desktop.ini
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+
+### Env & Local Secrets ###
+.env
+*.env
+.env.*
+!.env.example
+!.env.*.example
+application-local.yml
+application-local.yaml
+*firebase-adminsdk*.json
+serviceAccountKey*.json
+firebase-credentials*.json
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore

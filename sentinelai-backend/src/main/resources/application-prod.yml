@@ -1,0 +1,43 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+      auto-index-creation: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.sentinelai.backend: INFO
+    org.springframework.security: WARN
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+app:
+  bootstrap:
+    enabled: false
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+
+  cors:
+    # Production strictly requires explicitly configured frontend origins.
+    # Wildcard origins (*) are forbidden and stripped.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+    allow-credentials: true
+

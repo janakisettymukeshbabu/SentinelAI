@@ -1,0 +1,12 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/sentinelai_dev}
+
+logging:
+  level:
+    com.sentinelai.backend: DEBUG
+
+springdoc:
+  swagger-ui:
+    enabled: true

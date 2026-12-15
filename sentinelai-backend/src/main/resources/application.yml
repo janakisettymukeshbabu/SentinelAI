@@ -1,0 +1,162 @@
+spring:
+  application:
+    name: sentinelai-backend
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/sentinelai}
+      auto-index-creation: true
+
+  # Allow large base64-encoded profile photos in JSON request bodies
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:change-me}
+            client-secret: ${GOOGLE_CLIENT_SECRET:change-me}
+            redirect-uri: "{baseUrl}/oauth2/callback/{registrationId}"
+            authorization-grant-type: authorization_code
+            scope:
+              - email
+              - profile
+          microsoft:
+            client-id: ${MICROSOFT_CLIENT_ID:change-me}
+            client-secret: ${MICROSOFT_CLIENT_SECRET:change-me}
+            redirect-uri: "{baseUrl}/oauth2/callback/{registrationId}"
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+            provider: microsoft
+        provider:
+          microsoft:
+            authorization-uri: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+            token-uri: https://login.microsoftonline.com/common/oauth2/v2.0/token
+            jwk-set-uri: https://login.microsoftonline.com/common/discovery/v2.0/keys
+            user-info-uri: https://graph.microsoft.com/oidc/userinfo
+            user-name-attribute: sub
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+    include-exception: false
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+    disable-swagger-default-url: true
+  show-actuator: false
+
+app:
+  name: SentinelAI
+  version: 0.1.0
+
+  ai:
+    nvidia:
+      enabled: true
+      api-key: ${NVIDIA_API_KEY:}
+      base-url: ${NVIDIA_API_BASE_URL:https://integrate.api.nvidia.com/v1}
+      model: ${NVIDIA_API_MODEL:mistralai/mistral-large-4-1t-a52b}
+      connect-timeout-ms: ${NVIDIA_API_CONNECT_TIMEOUT_MS:10000}
+      read-timeout-ms: ${NVIDIA_API_READ_TIMEOUT_MS:60000}
+
+  ioc:
+    urlscan:
+      enabled: ${URLSCAN_ENABLED:true}
+      api-key: ${URLSCAN_API_KEY:}
+      base-url: ${URLSCAN_BASE_URL:https://urlscan.io}
+      visibility: ${URLSCAN_VISIBILITY:private}
+      initial-delay-ms: ${URLSCAN_INITIAL_DELAY_MS:2000}
+      max-delay-ms: ${URLSCAN_MAX_DELAY_MS:10000}
+      max-attempts: ${URLSCAN_MAX_ATTEMPTS:10}
+      poll-timeout-seconds: ${URLSCAN_POLL_TIMEOUT_SECONDS:30}
+      poll-interval-ms: ${URLSCAN_POLL_INTERVAL_MS:2000}
+
+  firebase:
+    project-id: ${FIREBASE_PROJECT_ID:sentine-ai-75ad5}
+    client-email: ${FIREBASE_CLIENT_EMAIL:}
+    private-key: ${FIREBASE_PRIVATE_KEY:}
+
+  google:
+    allowed-client-ids: ${GOOGLE_ALLOWED_CLIENT_IDS:}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Requested-With,Accept,Origin
+    allow-credentials: true
+    max-age: 3600
+
+  pagination:
+    default-page: 0
+    default-page-size: 20
+    max-page-size: 200
+
+  oauth2:
+    authorized-redirect-uris: ${OAUTH2_AUTHORIZED_REDIRECT_URIS:http://localhost:5173/oauth2/redirect}
+
+  # JWT properties are declared now (per the platform's tech stack) but are not
+  # consumed anywhere yet. Wiring happens in the Auth module.
+  security:
+    jwt:
+      secret: ${JWT_SECRET:CHANGE_ME_IN_ENV_this_is_a_placeholder_dev_only_secret_key_value}
+      access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:3600000}
+      refresh-token-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:28800000}
+      issuer: sentinelai-backend
+
+  bootstrap:
+    enabled: ${APP_BOOTSTRAP_ENABLED:false}
+    super-admin-email: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:superadmin@sentinelai.com}
+    super-admin-password: ${BOOTSTRAP_SUPER_ADMIN_PASSWORD:}
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:admin@sentinelai.com}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    solver-email: ${BOOTSTRAP_SOLVER_EMAIL:solver@sentinelai.com}
+    solver-password: ${BOOTSTRAP_SOLVER_PASSWORD:}
+
+employee:
+  google:
+    self-registration:
+      enabled: ${EMPLOYEE_GOOGLE_SELF_REGISTRATION_ENABLED:true}
+    allowed-domains: ${EMPLOYEE_GOOGLE_ALLOWED_DOMAINS:}
+
+logging:
+  level:
+    root: INFO
+    com.sentinelai.backend: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"

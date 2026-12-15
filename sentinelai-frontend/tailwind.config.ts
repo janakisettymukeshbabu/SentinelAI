@@ -1,0 +1,185 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ['class'],
+  content: [
+    './pages/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './app/**/*.{ts,tsx}',
+    './src/**/*.{ts,tsx}',
+  ],
+  theme: {
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        '2xl': '1400px',
+      },
+    },
+    extend: {
+      colors: {
+        // ── Design Tokens (CSS-variable driven, auto dark-mode) ────────
+        'background':                  'var(--color-background)',
+        'surface':                     'var(--color-surface)',
+        'surface-dim':                 'var(--color-surface-dim)',
+        'surface-container-lowest':    'var(--color-surface-container-lowest)',
+        'surface-container-low':       'var(--color-surface-container-low)',
+        'surface-container':           'var(--color-surface-container)',
+        'surface-container-high':      'var(--color-surface-container-high)',
+        'surface-container-highest':   'var(--color-surface-container-highest)',
+        'surface-variant':             'var(--color-surface-variant)',
+        'surface-bright':              'var(--color-surface-bright)',
+        'surface-tint':                '#10b981',
+        'on-surface':                  'var(--color-on-surface)',
+        'on-surface-variant':          'var(--color-on-surface-variant)',
+        'on-background':               'var(--color-on-background)',
+        'outline':                     'var(--color-outline)',
+        'outline-variant':             'var(--color-outline-variant)',
+        'inverse-surface':             'var(--color-inverse-surface)',
+        'inverse-on-surface':          'var(--color-inverse-on-surface)',
+
+        // ── Brand Colors (unchanged in dark/light) ─────────────────────
+        'primary':                     '#10b981',
+        'primary-container':           '#d1fae5',
+        'primary-fixed':               '#a7f3d0',
+        'primary-fixed-dim':           '#10b981',
+        'on-primary':                  '#ffffff',
+        'on-primary-container':        '#064e3b',
+        'on-primary-fixed':            '#022c22',
+        'on-primary-fixed-variant':    '#065f46',
+        'inverse-primary':             '#34d399',
+        'secondary':                   '#14b8a6',
+        'secondary-container':         '#ccfbf1',
+        'secondary-fixed':             '#99f6e4',
+        'secondary-fixed-dim':         '#14b8a6',
+        'on-secondary':                '#ffffff',
+        'on-secondary-container':      '#115e59',
+        'on-secondary-fixed':          '#042f2e',
+        'on-secondary-fixed-variant':  '#0f766e',
+        'tertiary':                    '#0ea5e9',
+        'tertiary-container':          '#e0f2fe',
+        'tertiary-fixed':              '#bae6fd',
+        'tertiary-fixed-dim':          '#0ea5e9',
+        'on-tertiary':                 '#ffffff',
+        'on-tertiary-container':       '#075985',
+        'on-tertiary-fixed':           '#082f49',
+        'on-tertiary-fixed-variant':   '#0369a1',
+        'error':                       '#ef4444',
+        'error-container':             '#fee2e2',
+        'on-error':                    '#ffffff',
+        'on-error-container':          '#7f1d1d',
+
+        // shadcn/ui compatible tokens
+        border:                        'var(--color-border)',
+        input:                         'var(--color-input)',
+        ring:                          '#10b981',
+        foreground:                    'var(--color-on-surface)',
+        destructive: {
+          DEFAULT: '#ef4444',
+          foreground: '#ffffff',
+        },
+        muted: {
+          DEFAULT: 'var(--color-surface-container)',
+          foreground: 'var(--color-on-surface-variant)',
+        },
+        accent: {
+          DEFAULT: 'var(--color-surface-container-high)',
+          foreground: 'var(--color-on-surface)',
+        },
+        popover: {
+          DEFAULT: 'var(--color-surface-container-low)',
+          foreground: 'var(--color-on-surface)',
+        },
+        card: {
+          DEFAULT: 'var(--color-surface-container-low)',
+          foreground: 'var(--color-on-surface)',
+        },
+      },
+
+
+      borderRadius: {
+        lg: '0.5rem',
+        md: '0.375rem',
+        sm: '0.25rem',
+        xl: '0.75rem',
+        '2xl': '1rem',
+        full: '9999px',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+        'headline-md': ['Inter'],
+        'table-text': ['Inter'],
+        'title-sm': ['Inter'],
+        'label-caps': ['Inter'],
+        'display-lg': ['Inter'],
+        'mono-data': ['JetBrains Mono'],
+        'body-md': ['Inter'],
+      },
+      fontSize: {
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'table-text': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'mono-data': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+      },
+      spacing: {
+        'stack-lg': '24px',
+        'gutter': '16px',
+        'base': '8px',
+        'stack-sm': '4px',
+        'stack-md': '12px',
+        'container-margin': '24px',
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+        'fade-in': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'slide-in-right': {
+          from: { opacity: '0', transform: 'translateX(20px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'pulse-glow': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.5' },
+        },
+        shimmer: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(100%)' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in': 'fade-in 0.3s ease-out',
+        'slide-in-right': 'slide-in-right 0.3s ease-out',
+        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        shimmer: 'shimmer 2s infinite',
+      },
+      boxShadow: {
+        'glow-primary': '0 0 20px rgba(180, 197, 255, 0.15)',
+        'glow-error': '0 0 20px rgba(255, 180, 171, 0.15)',
+        'glow-tertiary': '0 0 20px rgba(76, 215, 246, 0.15)',
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.3)',
+      },
+      backgroundImage: {
+        'grid-pattern': 'radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px)',
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+      },
+      backgroundSize: {
+        'grid': '40px 40px',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+}

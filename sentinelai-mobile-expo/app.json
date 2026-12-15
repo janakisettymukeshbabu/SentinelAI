@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "sentinelai-mobile-expo",
+    "slug": "sentinelai-mobile-expo",
+    "scheme": [
+      "sentinelai",
+      "com.sentinelai.mobile"
+    ],
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0f1d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sentinelai.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sentinelai.mobile",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-splash-screen",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SentinelAI needs access to your photos to let you set a profile picture.",
+          "cameraPermission": "SentinelAI needs camera access to take a profile photo.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ffc0f0cf-7cbf-4c9a-a590-85f6b61f0f0b"
+      }
+    },
+    "owner": "mukeshbabu"
+  }
+}
